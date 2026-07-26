@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Mountain, SignalHigh, CloudRain, PawPrint, Languages, Clock } from 'lucide-react';
+import { Mountain, SignalHigh, CloudRain, PawPrint, Languages, Clock, ArrowRight } from 'lucide-react';
 
 const problems = [
   {
@@ -56,108 +56,126 @@ const problems = [
 
 export default function ProblemStatement() {
   return (
-    <section id="problems" className="py-28 relative overflow-hidden section-surface-white">
+    <section id="problems" className="py-24 relative overflow-hidden section-white isolate">
+      {/* Background Video */}
+      <div className="absolute inset-0 -z-10 overflow-hidden bg-beige-50">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover opacity-80"
+          aria-hidden="true"
+        >
+          <source src="/abstract.mp4" type="video/mp4" />
+        </video>
+        {/* Light overlay to allow video motion to shine through while keeping text clear */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/30 to-white/50" />
+      </div>
 
-      {/* Subtle background texture lines */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03]"
-        style={{ backgroundImage: 'repeating-linear-gradient(0deg, #8a6a3a 0px, #8a6a3a 1px, transparent 1px, transparent 64px)' }} />
+      {/* Subtle grid background overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.025]"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(0deg, #8a6642 0px, #8a6642 1px, transparent 1px, transparent 72px), repeating-linear-gradient(90deg, #8a6642 0px, #8a6642 1px, transparent 1px, transparent 72px)',
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
 
-        {/* ── Header block ─────────────────────────────────────── */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-20 pb-10 border-b border-beige-300">
+        {/* ── Header ─────────────────────────────────────────── */}
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-2xl"
+            className="max-w-xl"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-beige-400 mb-4">The Problem Space</p>
-            <h2 className="text-4xl md:text-5xl font-black text-beige-900 leading-[1.08] tracking-tight">
+            <p className="eyebrow mb-4">The Problem Space</p>
+            <h2
+              className="text-4xl md:text-5xl font-black text-beige-900 leading-[1.08] tracking-tight"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
               Why tourist safety<br />
               in India demands<br />
-              <em className="not-italic text-electric-blue">a dedicated system</em>
+              <span className="text-electric-blue">a dedicated system</span>
             </h2>
           </motion.div>
 
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.15 }}
-            className="text-beige-600 text-base leading-relaxed max-w-sm lg:text-right"
+            className="max-w-sm"
           >
-            Generic safety apps aren&apos;t designed for India&apos;s geographic complexity,
-            infrastructure gaps, or the scale of tourism across 28 states and 8 union territories.
-          </motion.p>
+            <p className="text-beige-800 font-medium text-base leading-relaxed">
+              Generic safety apps aren&apos;t designed for India&apos;s geographic complexity,
+              infrastructure gaps, or the scale of tourism across 28 states and 8 union territories.
+            </p>
+          </motion.div>
         </div>
 
-        {/* ── Problem rows ─────────────────────────────────────── */}
-        <div className="flex flex-col">
+        {/* ── 2×3 Problem card grid ──────────────────────────── */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {problems.map((p, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
-              className="grid grid-cols-[56px_1fr] md:grid-cols-[80px_1fr_auto] gap-x-8 gap-y-2 py-9 border-b border-beige-200 group hover:bg-beige-100/50 px-4 -mx-4 rounded-xl transition-colors duration-300"
+              transition={{ delay: i * 0.07 }}
+              className="relative flex flex-col gap-4 p-7 rounded-2xl bg-white/90 backdrop-blur-md border border-beige-200/90 hover:border-electric-blue/40 shadow-xs hover:shadow-md transition-all duration-300 group overflow-hidden"
             >
-              {/* Number */}
-              <div className="flex flex-col items-center gap-3 pt-1">
-                <span
-                  className="font-black text-2xl leading-none transition-colors duration-300 group-hover:text-electric-blue"
-                  style={{ color: 'rgba(138,106,58,0.25)', fontVariantNumeric: 'tabular-nums' }}
-                >
-                  {p.num}
-                </span>
-                <div className="w-px flex-1 bg-beige-200 group-hover:bg-electric-blue/20 transition-colors" />
+              {/* Number watermark */}
+              <span
+                className="absolute top-4 right-5 text-5xl font-black leading-none select-none text-beige-300/40 group-hover:text-electric-blue/15 transition-colors duration-300"
+                style={{ fontVariantNumeric: 'tabular-nums' }}
+              >
+                {p.num}
+              </span>
+
+              {/* Icon */}
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-electric-blue/10 text-electric-blue group-hover:bg-electric-blue group-hover:text-white transition-all duration-300">
+                <p.icon className="w-5 h-5 transition-colors duration-300" />
               </div>
 
               {/* Content */}
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-beige-200 group-hover:bg-electric-blue/10 transition-colors">
-                    <p.icon className="w-4 h-4 text-beige-500 group-hover:text-electric-blue transition-colors" />
-                  </div>
-                  <h3 className="text-lg font-bold text-beige-900 group-hover:text-beige-950 transition-colors">
-                    {p.title}
-                  </h3>
-                </div>
-                <p className="text-beige-600 text-sm leading-relaxed max-w-2xl">
-                  {p.description}
-                </p>
+              <div className="flex flex-col gap-2.5">
+                <h3 className="text-base font-bold text-beige-900 leading-snug pr-8" style={{ fontFamily: "var(--font-display)" }}>
+                  {p.title}
+                </h3>
+                <p className="text-sm text-beige-700 leading-relaxed">{p.description}</p>
               </div>
 
-              {/* Tag — desktop only */}
-              <div className="hidden md:flex items-start pt-1">
-                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-beige-400 border border-beige-300 px-2.5 py-1 rounded-md group-hover:border-electric-blue/30 group-hover:text-electric-blue transition-colors">
-                  {p.tag}
-                </span>
-              </div>
+              {/* Tag */}
+              <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-md w-fit mt-auto bg-beige-100/80 text-beige-800 group-hover:bg-electric-blue/10 group-hover:text-electric-blue transition-colors duration-300">
+                {p.tag}
+              </span>
             </motion.div>
           ))}
         </div>
 
-        {/* ── Footer callout ────────────────────────────────────── */}
+        {/* ── Footer callout ─────────────────────────────────── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 rounded-2xl border border-beige-300 bg-white/60"
-          style={{ backdropFilter: 'blur(12px)' }}
+          className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 rounded-2xl border border-beige-200 bg-white/90 backdrop-blur-md shadow-xs"
         >
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-beige-400 mb-1">SafeTrail solves all six</p>
-            <p className="text-xl font-bold text-beige-900">
+            <p className="eyebrow mb-2">SafeTrail solves all six</p>
+            <p className="text-xl font-bold text-beige-900" style={{ fontFamily: "var(--font-display)" }}>
               One platform. Every layer of risk. Covered.
             </p>
           </div>
           <a
             href="#features"
-            className="flex-shrink-0 inline-flex items-center gap-2 bg-electric-blue hover:bg-blue-700 text-white px-7 py-3.5 rounded-xl font-bold text-sm transition-all shadow-[0_4px_20px_rgba(29,111,196,0.3)] active:scale-95"
+            className="flex-shrink-0 inline-flex items-center gap-2 bg-electric-blue hover:bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm transition-all shadow-sm hover:shadow-md active:scale-95"
           >
-            See How It Works →
+            See How It Works
+            <ArrowRight className="w-4 h-4" />
           </a>
         </motion.div>
 
