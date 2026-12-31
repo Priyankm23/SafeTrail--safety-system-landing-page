@@ -1,25 +1,17 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/sections/Hero';
-import ProblemStatement from '@/sections/ProblemStatement';
-import Architecture from '@/sections/Architecture';
-import DynamicStrip from '@/components/DynamicStrip';
-import Features from '@/sections/Features';
-import Components from '@/sections/Components';
-import LiveDemo from '@/sections/LiveDemo';
-import Footer from '@/sections/Footer';
+import Architecture from "@/sections/Architecture";
+import Components from "@/sections/Components";
+import Features from "@/sections/Features";
+import Hero from "@/sections/Hero";
+import ProductPreview from "@/sections/ProductPreview";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-beige-50 text-beige-900 selection:bg-electric-blue selection:text-white">
-      <Navbar />
+    <>
       <Hero />
-      <ProblemStatement />
-      <Architecture />
-      <DynamicStrip />
+      <ProductPreview />
       <Features />
+      <Architecture />
       <Components />
-      <LiveDemo />
-      <Footer />
-    </main>
+    </>
   );
 }
