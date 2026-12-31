@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: var(--font-jakarta), var(--font-dm-sans), sans-serif;
-  --font-accent: var(--font-bricolage), var(--font-jakarta), sans-serif;
+  --font-accent: var(--font-jakarta), var(--font-dm-sans), sans-serif;
 }
 
 :root {

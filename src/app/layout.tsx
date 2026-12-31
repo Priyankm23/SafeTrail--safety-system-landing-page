@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Bricolage_Grotesque,
-  DM_Sans,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/sections/Footer";
@@ -17,12 +13,6 @@ const dmSans = DM_Sans({
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
-  display: "swap",
-});
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -51,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${plusJakarta.variable} ${bricolage.variable} dark`}
+      className={`${dmSans.variable} ${plusJakarta.variable} dark`}
     >
       <body className="min-h-screen flex flex-col bg-[#09090b] text-zinc-100 antialiased">
         <Navbar />
