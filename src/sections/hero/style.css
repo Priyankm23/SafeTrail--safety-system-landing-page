@@ -1,0 +1,172 @@
+@font-face {
+  font-family: Manrope;
+  src: url('https://assets.21st.dev/42nd/studio/133145eacc6a0cdfc9dbe75350f8739b68932159bb309d8ff72a5a7cc29946c3/fonts/manrope.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('https://assets.21st.dev/42nd/studio/133145eacc6a0cdfc9dbe75350f8739b68932159bb309d8ff72a5a7cc29946c3/fonts/inter.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@scope (.hero-root) {
+  :scope {
+    font-family: Inter, Arial, sans-serif;
+    color: oklch(0.1 0 337.5);
+    background: oklch(0.995 0 337.5);
+    font-synthesis: none;
+    font-weight: 450;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  h1,
+  p {
+    margin: 0;
+  }
+  .hero-container {
+    max-width: 1280px;
+    margin: auto;
+    padding: 96px 24px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-inline: 1px solid oklch(0.1 0 337.5 / 0.0812725);
+  }
+  .hero-copy {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: end;
+  }
+  .prototype-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    margin-bottom: 20px;
+    border-radius: 9999px;
+    border: 1px solid oklch(0.1 0 337.5 / 0.085);
+    background: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    color: oklch(0.45 0 337.5);
+    box-shadow: 0 1px 2px #00000008;
+  }
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: oklch(0.525 0.12 157.5);
+  }
+  h1 {
+    font-family: Manrope, Arial, sans-serif;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  h1 span {
+    display: block;
+  }
+  .accent {
+    color: oklch(0.525 0.12 157.5);
+  }
+  p {
+    font-size: 17px;
+    line-height: 27px;
+    color: oklch(0.46 0 337.5);
+    text-wrap: balance;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .button {
+    --raised: 0 1px 3px #0000000a, inset 0 1px 0 #00000007, inset 0 0 0 1px #0000000a, inset 0 0 0 1px #00000011;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 500;
+    padding: 8px 16px;
+    height: 38px;
+    border: 0;
+    border-radius: 9.29231px;
+    box-shadow: var(--raised);
+    outline: none;
+    transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .button-primary {
+    background-color: oklch(0.525 0.12 157.5);
+    background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.015), rgb(0 0 0 / 0.01));
+    color: oklch(0.99 0.00275 157.5);
+  }
+  .button-primary:hover {
+    background-color: oklch(0.485 0.12 157.5);
+  }
+  .button-secondary {
+    --raised: 0 1px 3px #0000000a, inset 0 1px 0 #00000007, inset 0 0 0 1px #0000000a, inset 0 -1px 0 #0000000a, inset 0 0 0 1px #00000011;
+    color: inherit;
+    background: oklch(1 0 337.5);
+  }
+  .button-secondary:hover {
+    background: oklch(0.1 0 337.5 / 0.0268156);
+  }
+  .button:focus-visible {
+    box-shadow: 0 0 0 2px oklch(0.995 0 337.5), 0 0 0 4px oklch(0.7 0.15 157.5 / 0.55), var(--raised);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .button:active {
+      scale: 0.97;
+    }
+  }
+  @media (min-width: 640px) {
+    h1 {
+      font-size: 48px;
+      line-height: 1.08;
+    }
+  }
+  @media (min-width: 768px) {
+    .hero-container {
+      padding-top: 140px;
+      padding-bottom: 104px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-container {
+      padding-left: 96px;
+      padding-right: 96px;
+      padding-bottom: 112px;
+      gap: 32px;
+    }
+    .hero-copy {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
+    }
+    h1 {
+      font-size: 52px;
+      line-height: 1.06;
+    }
+    p {
+      font-size: 18px;
+      line-height: 29px;
+    }
+  }
+}

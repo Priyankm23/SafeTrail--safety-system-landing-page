@@ -1,0 +1,89 @@
+@font-face {
+  font-family: Inter;
+  src: url('https://assets.21st.dev/42nd/studio/260708384ea252d4a8b37de33bf974d16a07ff8d260741551bb3e80dbb385421/assets/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@scope (.navigation-root) {
+  :scope {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    color: oklch(0.1 0 337.5);
+    font-family: Inter, Arial, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .site-nav {
+    height: 60px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .site-nav.is-scrolled {
+    background: rgba(255, 255, 255, 0.985);
+    box-shadow: 0 1px 0 oklch(0.1 0 337.5 / 0.08);
+  }
+  .nav-container {
+    max-width: 1280px;
+    height: 100%;
+    margin: auto;
+    padding: 0 96px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .logo img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    display: block;
+  }
+  .brand-name {
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: oklch(0.525 0.12 157.5);
+  }
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    color: oklch(0.4 0 337.5);
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .github-link:hover {
+    color: oklch(0.1 0 337.5);
+    background: oklch(0.1 0 337.5 / 0.05);
+  }
+  @media (max-width: 1279px) {
+    .nav-container {
+      padding: 0 48px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .nav-container {
+      padding: 0 24px;
+    }
+  }
+}

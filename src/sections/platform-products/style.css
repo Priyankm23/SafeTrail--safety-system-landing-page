@@ -1,0 +1,224 @@
+@font-face {
+  font-family: Inter;
+  src: url('https://assets.21st.dev/42nd/studio/fdb2bb29a9c6076dcd29509a41a96a6dcff4ef889afe55ea8ad7f927ce46f101/assets/font2.woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('https://assets.21st.dev/42nd/studio/fdb2bb29a9c6076dcd29509a41a96a6dcff4ef889afe55ea8ad7f927ce46f101/assets/font1.woff2');
+  font-weight: 200 800;
+}
+
+@scope (.platform-products-root) {
+  :scope {
+    background: oklch(0.995 0 337.5);
+    color: #171717;
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 450;
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  figure,
+  p,
+  h2,
+  ul {
+    margin: 0;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  strong {
+    font-weight: 500;
+    color: #111;
+  }
+  #products {
+    border-bottom: 1px solid oklch(0.1 0 337.5 / 0.0812725);
+  }
+  .product-grid {
+    max-width: 1280px;
+    padding: 72px 96px 88px;
+    margin: auto;
+    border-inline: 1px solid oklch(0.1 0 337.5 / 0.0812725);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .card {
+    height: 360px;
+    position: relative;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(#e5e5e5, #f0f0f0);
+  }
+  .database {
+    grid-column: span 2;
+  }
+  .panel {
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #fff;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .copy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .copy h2 {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: Manrope, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+  .copy p {
+    font-size: 14px;
+    line-height: 20px;
+    color: #6b6b6b;
+  }
+  .database .copy {
+    max-width: 260px;
+    height: 100%;
+  }
+  .features {
+    margin-top: auto;
+    font-size: 13.5px;
+    line-height: 20px;
+    display: grid;
+    gap: 5px;
+  }
+  .features li {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .features svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: #0c8050;
+    stroke-width: 2;
+    flex-shrink: 0;
+  }
+  figure {
+    position: relative;
+    margin-top: auto;
+    pointer-events: none;
+    color: #0c8050;
+  }
+  .db-art {
+    position: absolute;
+    inset: 0;
+  }
+  .db-image {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: calc(100% - 260px);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .bottom-art {
+    width: 100%;
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vector-graphic {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    transition: transform 0.25s ease;
+  }
+  .sos-svg {
+    max-width: 250px;
+  }
+  .card:hover .vector-graphic {
+    transform: scale(1.03);
+  }
+  .tagline {
+    grid-column: 1 / -1;
+    color: #6b6b6b;
+    font-size: 21px;
+    line-height: 29px;
+    letter-spacing: -0.16px;
+    margin-top: 8px;
+  }
+  @media (min-width: 1536px) {
+    .product-grid {
+      gap: 20px;
+    }
+  }
+  @media (max-width: 1279px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 64px 48px 80px;
+    }
+    .database {
+      grid-column: span 2;
+    }
+  }
+  @media (max-width: 767px) {
+    .product-grid {
+      padding: 56px 24px 64px;
+    }
+    .tagline {
+      font-size: 18px;
+    }
+    .features {
+      display: none;
+    }
+    .db-image {
+      width: 45%;
+    }
+  }
+  @media (max-width: 639px) {
+    .product-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      height: auto;
+      min-height: 0;
+    }
+    .panel {
+      padding: 18px;
+      gap: 16px;
+    }
+    .copy,
+    .database .copy {
+      max-width: none;
+      height: auto;
+    }
+    .db-art {
+      display: none;
+    }
+    .tagline {
+      font-size: 17px;
+      line-height: 24px;
+    }
+  }
+}

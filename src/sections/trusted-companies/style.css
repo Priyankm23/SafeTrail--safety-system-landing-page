@@ -1,0 +1,110 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('https://assets.21st.dev/42nd/studio/aeb7964b4c5ddd6375dd86a57090269bcd81b53312d5900f97b26fca5b76590f/inter.woff2') format('woff2');
+}
+
+@scope (.trusted-companies-root) {
+  :scope {
+    --background: oklch(0.995 0 337.5);
+    --fg: oklch(0.1 0 337.5);
+    --muted: oklch(0.52065 0 337.5);
+    --border: oklch(0.1 0 337.5 / 0.0812725);
+    background: var(--background);
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 450;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  h2,
+  p {
+    margin: 0;
+  }
+  .section-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .logo-band {
+    border-block: 1px solid var(--border);
+  }
+  .logo-container {
+    padding-block: 56px;
+    border-inline: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .story-copy {
+    max-width: 780px;
+  }
+  .story-copy h2 {
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 32px;
+    line-height: 1.18;
+    font-weight: 600;
+    color: var(--fg);
+    letter-spacing: -0.015em;
+  }
+  .story-copy h2 span {
+    color: oklch(0.525 0.12 157.5);
+  }
+  .story-copy p {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .logo-container ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    padding-top: 8px;
+  }
+  .logo-container li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .logo-container li strong {
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 28px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .logo-container li span {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  @media (max-width: 767px) {
+    .story-copy h2 {
+      font-size: 24px;
+      line-height: 1.25;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-container {
+      padding-inline: 48px;
+    }
+    .logo-container ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1280px) {
+    .section-container {
+      padding-inline: 96px;
+    }
+  }
+}

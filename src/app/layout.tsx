@@ -1,22 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/sections/Footer";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
   title: "SafeTrail — Intelligent Tourist Safety Infrastructure",
   description:
     "Real-time geofencing, 30-minute risk grid scoring, 3-tier SOS routing, and Polygon L2 verified digital IDs for Indian tourism.",
@@ -39,15 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${dmSans.variable} ${plusJakarta.variable} dark`}
-    >
-      <body className="min-h-screen flex flex-col bg-[#09090b] text-zinc-100 antialiased">
-        <Navbar />
-        <main className="flex-1 w-full">{children}</main>
-        <Footer />
-      </body>
+    <html lang="en">
+      <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
 }

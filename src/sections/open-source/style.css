@@ -1,0 +1,198 @@
+@font-face {
+  font-family: Manrope;
+  src: url('https://assets.21st.dev/42nd/studio/212b92f13fe33534ab17547bf28908a069cc0de0f191af89449780f907cf6607/fonts/4c9affa5bc8f420e-s.p.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('https://assets.21st.dev/42nd/studio/212b92f13fe33534ab17547bf28908a069cc0de0f191af89449780f907cf6607/fonts/e4af272ccee01ff0-s.p.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@scope (.open-source-root) {
+  :scope {
+    background: oklch(0.995 0 337.5);
+    color: oklch(0.1 0 337.5);
+    font-family: Inter, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  .open-source {
+    position: relative;
+    overflow: hidden;
+  }
+  .section-container {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 88px 96px 84px;
+    border-inline: 1px solid oklch(0.1 0 337.5 / 0.0812725);
+  }
+  .split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 56px;
+  }
+  .copy {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .copy h2 {
+    font-family: Manrope, Arial, sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .copy p {
+    font-size: 14.5px;
+    font-weight: 450;
+    line-height: 22.75px;
+    color: oklch(0.52065 0 337.5);
+    margin: 14px 0 0;
+  }
+  .github-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    padding: 8px 14px;
+    border-radius: 8.86154px;
+    background: #fff;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px #0000000a, inset 0 1px 0 #00000007, inset 0 0 0 1px #0000000a,
+      inset 0 -1px 0 #0000000a, inset 0 0 0 1px #00000011;
+    transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .github-button .gh-icon {
+    opacity: 0.72;
+  }
+  .github-button:hover {
+    background: oklch(0.1 0 337.5 / 0.027);
+  }
+  .github-button:active {
+    scale: 0.97;
+  }
+  .github-button:focus-visible {
+    outline: 2px solid #3ecf8e;
+    outline-offset: 3px;
+  }
+  .builder-meta {
+    width: 100%;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: oklch(0.52065 0 337.5);
+  }
+  .builder-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .brand-label {
+    font-family: Manrope, Inter, sans-serif;
+    font-weight: 650;
+    font-size: 14.5px;
+    color: oklch(0.525 0.12 157.5);
+  }
+  .builder-emails {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .builder-emails a {
+    color: oklch(0.45 0 337.5);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .builder-emails a:hover {
+    color: oklch(0.1 0 337.5);
+  }
+  .sep {
+    opacity: 0.45;
+  }
+  .brand-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+  }
+  .hero-emblem {
+    width: 148px;
+    height: 148px;
+    object-fit: contain;
+    display: block;
+  }
+  .safety-quote {
+    margin: 0;
+    max-width: 28ch;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: oklch(0.42 0 337.5);
+  }
+  @media (max-width: 1279px) {
+    .section-container {
+      padding: 80px 48px 72px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .section-container {
+      padding: 72px 32px 64px;
+    }
+    .split-layout {
+      gap: 36px;
+    }
+    .hero-emblem {
+      width: 124px;
+      height: 124px;
+    }
+  }
+  @media (max-width: 767px) {
+    .section-container {
+      padding: 64px 24px 56px;
+    }
+    .split-layout {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+    .copy {
+      align-items: center;
+      text-align: center;
+      margin: auto;
+    }
+    .builder-meta,
+    .builder-brand,
+    .builder-emails {
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
